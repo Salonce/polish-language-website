@@ -6,113 +6,175 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const situations = [
   {
-    title: "At the Office",
+    title: "Wizyta w urzędzie",
     icon: "🏛️",
     phrases: [
-      ["Good morning, I would like to take care of something.", "Dzień dobry, chciałbym/chciałabym załatwić pewną sprawę."],
+      ["Where is the office?", "Gdzie znajduje się urząd?"],
+      ["Where is the nearest office?", "Gdzie jest najbliższy urząd?"],
+      ["Is this the right office?", "Czy to właściwy urząd?"],
       ["Where should I go?", "Gdzie powinienem/powinnam się udać?"],
+      ["Where can I find the information desk?", "Gdzie znajdę punkt informacyjny?"],
       ["Which room should I go to?", "Do którego pokoju mam iść?"],
+      ["Which floor is it on?", "Na którym piętrze to jest?"],
+      ["Where is the reception desk?", "Gdzie jest recepcja?"],
+      ["I am here to take care of something.", "Przyszedłem/przyszłam załatwić pewną sprawę."],
+      ["I have a question.", "Mam pytanie."],
+      ["Could you help me, please?", "Czy może mi Pan/Pani pomóc?"],
       ["Do I need to take a queue number?", "Czy muszę pobrać numerek?"],
-      ["Who can help me with this matter?", "Kto może mi pomóc w tej sprawie?"],
-      ["Do I need to book an appointment in advance?", "Czy muszę wcześniej umówić wizytę?"],
+      ["Where can I get a queue number?", "Gdzie mogę pobrać numerek?"],
+      ["Whose turn is it?", "Czyja teraz kolej?"],
+      ["Who is the last person in the queue?", "Kto jest ostatni w kolejce?"],
+      ["Is this the right queue?", "Czy to właściwa kolejka?"],
+      ["How long do I have to wait?", "Jak długo muszę czekać?"],
+      ["How many people are ahead of me?", "Ile osób jest przede mną?"],
+      ["Should I wait here?", "Czy mam tutaj czekać?"],
+      ["I have an appointment.", "Jestem umówiony/umówiona na wizytę."],
+      ["I am waiting for my turn.", "Czekam na swoją kolej."],
+      ["Could you repeat that, please?", "Czy może Pan/Pani powtórzyć?"],
+      ["Could you speak more slowly, please?", "Czy może Pan/Pani mówić wolniej?"],
+      ["I don't understand.", "Nie rozumiem."],
+      ["I don't speak Polish very well.", "Nie mówię zbyt dobrze po polsku."],
+      ["Can I speak English?", "Czy mogę mówić po angielsku?"],
+      ["Where should I sign?", "Gdzie mam podpisać?"],
+      ["Thank you for your help.", "Dziękuję za pomoc."],
+      ["Have a nice day.", "Miłego dnia."]
     ],
     vocabulary: [
-      ["office", "urząd"], ["official / clerk", "urzędnik"],
-      ["matter / case", "sprawa"], ["room", "pokój"],
-      ["number", "numer"], ["queue", "kolejka"],
-      ["ID card", "dowód osobisty"], ["passport", "paszport"],
-    ],
+      ["office", "urząd"],
+      ["official / clerk", "urzędnik"],
+      ["reception desk", "recepcja"],
+      ["information desk", "punkt informacyjny"],
+      ["room", "pokój"],
+      ["floor / storey", "piętro"],
+      ["entrance", "wejście"],
+      ["exit", "wyjście"],
+      ["queue", "kolejka"],
+      ["queue number", "numerek"],
+      ["waiting room", "poczekalnia"],
+      ["counter / service desk", "stanowisko"],
+      ["appointment", "wizyta"],
+      ["turn", "kolej"],
+      ["waiting time", "czas oczekiwania"],
+      ["ID card", "dowód osobisty"],
+      ["passport", "paszport"],
+      ["help", "pomoc"],
+      ["question", "pytanie"],
+      ["signature", "podpis"]
+    ]
   },
   {
-    title: "Documents",
+    title: "Składanie dokumentów",
     icon: "📄",
     phrases: [
       ["I would like to submit an application.", "Chciałbym/chciałabym złożyć wniosek."],
-      ["What documents are required?", "Jakie dokumenty są potrzebne?"],
-      ["Is the original or a copy required?", "Czy potrzebny jest oryginał czy kopia?"],
-      ["Where can I download the form?", "Gdzie mogę pobrać formularz?"],
+      ["I need to submit these documents.", "Muszę złożyć te dokumenty."],
+      ["I have all the required documents.", "Mam wszystkie wymagane dokumenty."],
+      ["What documents do I need?", "Jakie dokumenty są mi potrzebne?"],
+      ["Is this the correct form?", "Czy to właściwy formularz?"],
+      ["Where can I get this form?", "Gdzie mogę dostać ten formularz?"],
+      ["I need to fill in this form.", "Muszę wypełnić ten formularz."],
+      ["Can I fill it in online?", "Czy mogę wypełnić go przez internet?"],
+      ["Could you help me fill in this form?", "Czy może mi Pan/Pani pomóc wypełnić ten formularz?"],
+      ["Do I need the original or a copy?", "Czy potrzebuję oryginału czy kopii?"],
+      ["Can I submit a photocopy?", "Czy mogę złożyć kserokopię?"],
+      ["Do I need to attach a photo?", "Czy muszę dołączyć zdjęcie?"],
+      ["I am missing one document.", "Brakuje mi jednego dokumentu."],
+      ["I will bring the missing document later.", "Przyniosę brakujący dokument później."],
+      ["Where should I put my signature?", "Gdzie mam złożyć podpis?"],
       ["Do I need to sign every page?", "Czy muszę podpisać każdą stronę?"],
-      ["Is anything else missing?", "Czy czegoś jeszcze brakuje?"],
+      ["Could you check if everything is correct?", "Czy może Pan/Pani sprawdzić, czy wszystko jest poprawne?"],
+      ["Is anything else needed?", "Czy potrzebne jest jeszcze coś?"],
+      ["Can I send the documents by email?", "Czy mogę wysłać dokumenty e-mailem?"],
+      ["Can I send the documents by post?", "Czy mogę wysłać dokumenty pocztą?"],
+      ["Where can I pay the fee?", "Gdzie mogę zapłacić opłatę?"],
+      ["How much is the fee?", "Ile wynosi opłata?"],
+      ["Can I pay by card?", "Czy mogę zapłacić kartą?"],
+      ["Can I get a receipt?", "Czy mogę dostać potwierdzenie płatności?"],
+      ["I would like to receive a confirmation.", "Chciałbym/chciałabym otrzymać potwierdzenie."],
+      ["Is my application complete?", "Czy mój wniosek jest kompletny?"],
+      ["When will my application be processed?", "Kiedy mój wniosek zostanie rozpatrzony?"]
     ],
     vocabulary: [
-      ["document", "dokument"], ["application", "wniosek"],
-      ["form", "formularz"], ["certificate", "zaświadczenie"],
-      ["original", "oryginał"], ["copy", "kopia"],
-      ["signature", "podpis"], ["attachment", "załącznik"],
-    ],
+      ["document", "dokument"],
+      ["application", "wniosek"],
+      ["form", "formularz"],
+      ["certificate", "zaświadczenie"],
+      ["original", "oryginał"],
+      ["copy", "kopia"],
+      ["photocopy", "kserokopia"],
+      ["signature", "podpis"],
+      ["attachment", "załącznik"],
+      ["required documents", "wymagane dokumenty"],
+      ["personal details", "dane osobowe"],
+      ["date of birth", "data urodzenia"],
+      ["address", "adres"],
+      ["proof of payment", "potwierdzenie płatności"],
+      ["fee", "opłata"],
+      ["stamp", "pieczątka"],
+      ["receipt", "potwierdzenie / paragon"],
+      ["missing document", "brakujący dokument"],
+      ["application form", "formularz wniosku"],
+      ["copy of a document", "kopia dokumentu"]
+    ]
   },
   {
-    title: "Appointments",
+    title: "Ustalanie terminów",
     icon: "📅",
     phrases: [
       ["I would like to make an appointment.", "Chciałbym/chciałabym umówić wizytę."],
+      ["Do I need to make an appointment?", "Czy muszę umówić się na wizytę?"],
       ["Are there any available appointments?", "Czy są dostępne wolne terminy?"],
-      ["When can I schedule an appointment?", "Na kiedy mogę umówić spotkanie?"],
+      ["When is the earliest available appointment?", "Kiedy jest najbliższy wolny termin?"],
+      ["When can I come?", "Kiedy mogę przyjść?"],
+      ["Can I come tomorrow?", "Czy mogę przyjść jutro?"],
+      ["Is there anything available this week?", "Czy jest jakiś wolny termin w tym tygodniu?"],
       ["Can I choose a specific time?", "Czy mogę wybrać konkretną godzinę?"],
-      ["Will I receive an appointment confirmation?", "Czy otrzymam potwierdzenie wizyty?"],
+      ["What time does the office open?", "O której urząd jest otwarty?"],
+      ["What time does the office close?", "O której urząd jest zamykany?"],
       ["I would like to change my appointment.", "Chciałbym/chciałabym zmienić termin wizyty."],
-    ],
-    vocabulary: [
-      ["appointment date", "termin wizyty"], ["appointment / visit", "wizyta"],
-      ["reservation / booking", "rezerwacja"], ["time / hour", "godzina"],
-      ["available appointment", "wolny termin"], ["confirmation", "potwierdzenie"],
-      ["cancellation", "odwołanie"],
-    ],
-  },
-  {
-    title: "Document Pickup",
-    icon: "📬",
-    phrases: [
+      ["I need to cancel my appointment.", "Muszę odwołać wizytę."],
+      ["Can I reschedule my appointment?", "Czy mogę przełożyć wizytę?"],
+      ["I am unable to come at that time.", "Nie mogę przyjść o tej godzinie."],
+      ["I would like to confirm my appointment.", "Chciałbym/chciałabym potwierdzić wizytę."],
+      ["Will I receive a confirmation?", "Czy otrzymam potwierdzenie?"],
       ["I have come to collect my document.", "Przyszedłem/przyszłam odebrać dokument."],
       ["Is my document ready?", "Czy mój dokument jest już gotowy?"],
-      ["When can I collect the decision?", "Kiedy mogę odebrać decyzję?"],
-      ["Do I need my ID card?", "Czy potrzebuję dowodu osobistego?"],
-      ["Can someone else collect the document for me?", "Czy ktoś inny może odebrać dokument za mnie?"],
-      ["Do I need to sign anything when collecting it?", "Czy muszę coś podpisać przy odbiorze?"],
-    ],
-    vocabulary: [
-      ["collection / pickup", "odbiór"], ["document ready for collection", "dokument gotowy do odbioru"],
-      ["decision", "decyzja"], ["confirmation", "potwierdzenie"],
-      ["collection date", "termin odbioru"], ["identity", "tożsamość"],
-      ["authorization", "upoważnienie"],
-    ],
-  },
-  {
-    title: "Case Status",
-    icon: "🔎",
-    phrases: [
+      ["When can I collect it?", "Kiedy mogę go odebrać?"],
+      ["Can someone else collect it for me?", "Czy ktoś inny może odebrać go za mnie?"],
       ["I would like to ask about the status of my case.", "Chciałbym/chciałabym zapytać o status mojej sprawy."],
-      ["What stage is my application at?", "Na jakim etapie jest mój wniosek?"],
-      ["Has a decision been made yet?", "Czy została już podjęta decyzja?"],
-      ["How long will I have to wait?", "Jak długo będę musiał/musiała czekać?"],
-      ["Are any additional documents required?", "Czy potrzebne są dodatkowe dokumenty?"],
-      ["Where can I check the status of my case?", "Gdzie mogę sprawdzić status sprawy?"],
+      ["Has my application been processed?", "Czy mój wniosek został już rozpatrzony?"],
+      ["Has a decision been made?", "Czy została już podjęta decyzja?"],
+      ["How long will it take?", "Ile to potrwa?"],
+      ["When should I expect a response?", "Kiedy mogę spodziewać się odpowiedzi?"],
+      ["I haven't received any information yet.", "Nie otrzymałem/otrzymałam jeszcze żadnej informacji."],
+      ["I received a letter from the office.", "Otrzymałem/otrzymałam pismo z urzędu."],
+      ["What should I do next?", "Co powinienem/powinnam teraz zrobić?"],
+      ["Where can I check the status of my case?", "Gdzie mogę sprawdzić status mojej sprawy?"]
     ],
     vocabulary: [
-      ["case status", "status sprawy"], ["decision", "decyzja"],
-      ["processing / consideration", "rozpatrzenie"], ["waiting", "oczekiwanie"],
-      ["case number", "numer sprawy"], ["deadline", "termin"],
-      ["missing documents", "brak dokumentów"],
-    ],
-  },
-  {
-    title: "Problems",
-    icon: "⚠️",
-    phrases: [
-      ["I have a problem with my application.", "Mam problem z moim wnioskiem."],
-      ["I received incorrect information.", "Otrzymałem/otrzymałam błędną informację."],
-      ["I am missing one document.", "Brakuje mi jednego dokumentu."],
-      ["Can I correct this form?", "Czy mogę poprawić ten formularz?"],
-      ["Could you explain this situation to me?", "Czy może mi Pan/Pani wyjaśnić tę sytuację?"],
-      ["How can I appeal this decision?", "Jak mogę odwołać się od tej decyzji?"],
-    ],
-    vocabulary: [
-      ["problem", "problem"], ["error / mistake", "błąd"],
-      ["missing item", "brak"], ["correction", "poprawka"],
-      ["explanation", "wyjaśnienie"], ["complaint", "skarga"],
+      ["appointment", "wizyta"],
+      ["appointment date", "termin wizyty"],
+      ["available appointment", "wolny termin"],
+      ["confirmation", "potwierdzenie"],
+      ["cancellation", "odwołanie"],
+      ["rescheduling", "zmiana terminu"],
+      ["opening hours", "godziny otwarcia"],
+      ["collection / pickup", "odbiór"],
+      ["decision", "decyzja"],
+      ["case", "sprawa"],
+      ["case number", "numer sprawy"],
+      ["case status", "status sprawy"],
+      ["processing", "rozpatrywanie"],
+      ["deadline", "termin"],
+      ["response", "odpowiedź"],
+      ["letter", "pismo"],
+      ["notification", "powiadomienie"],
+      ["error / mistake", "błąd"],
+      ["correction", "poprawka"],
       ["appeal", "odwołanie"],
-    ],
-  },
+      ["authorization", "upoważnienie"]
+    ]
+  }
 ];
 ---
 
@@ -128,7 +190,6 @@ const situations = [
     <main class="min-h-screen px-3 py-5 sm:px-5 sm:py-7">
       <section class="mx-auto max-w-4xl">
 
-        <!-- Header -->
         <header class="mb-5 text-center">
           <a
             href={`${base}/`}
@@ -148,96 +209,97 @@ const situations = [
             <span>🏛️</span>
             <span>Urzędy i <span class="text-red-500">dokumenty.</span></span>
           </h1>
-
-          <p class="mx-auto mt-2 max-w-lg text-xs leading-relaxed text-slate-500 sm:text-sm">
-            Poznaj słownictwo i zwroty przydatne w polskich urzędach.
-          </p>
         </header>
 
-        <!-- Category navigation -->
-        <nav
-          class="sticky top-0 z-20 mb-4 -mx-3 border-b border-slate-200 bg-white/95 px-3 py-2 backdrop-blur-sm sm:mx-0 sm:rounded-lg sm:border sm:px-2"
-          aria-label="Kategorie tematyczne"
-        >
-          <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap scrollbar-hide">
-            {situations.map((situation, index) => (
-              <button
-                type="button"
-                data-category={index}
-                aria-pressed={index === 0 ? "true" : "false"}
-                class={`category-btn shrink-0 rounded-md px-2.5 py-1.5 text-[11px] transition ${
-                  index === 0
-                    ? "bg-blue-50 font-semibold text-blue-700"
-                    : "text-slate-500 hover:bg-slate-50 hover:text-slate-800"
-                }`}
-              >
-                <span class="mr-0.5">{situation.icon}</span>
-                {situation.title}
-              </button>
-            ))}
-          </div>
-        </nav>
+        <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
 
-        <!-- Category content -->
-        <div class="space-y-3">
-          {situations.map((situation, index) => (
-            <article
-              data-content={index}
-              class={index === 0 ? "category-content" : "category-content hidden"}
-            >
-              <div class="space-y-4 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+          <nav
+            class="border-b border-slate-200 bg-slate-50/70 p-2"
+            aria-label="Kategorie tematyczne"
+          >
+            <div class="grid grid-cols-3 gap-1.5">
+              {situations.map((situation, index) => (
+                <button
+                  type="button"
+                  data-category={index}
+                  aria-pressed={index === 0 ? "true" : "false"}
+                  class={`category-btn flex min-h-[58px] flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-2 text-center text-[10px] leading-tight transition sm:min-h-[64px] sm:text-xs ${
+                    index === 0
+                      ? "bg-blue-100 font-semibold text-blue-700"
+                      : "text-slate-500 hover:bg-white hover:text-slate-800"
+                  }`}
+                >
+                  <span class="text-base sm:text-lg">{situation.icon}</span>
+                  <span>{situation.title}</span>
+                </button>
+              ))}
+            </div>
+          </nav>
 
-                <!-- Phrases -->
-                <section>
-                  <div class="mb-2 flex items-center justify-between">
-                    <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                      Zwroty
-                    </h2>
-                    <span class="text-[10px] text-slate-400">Phrases</span>
-                  </div>
+          <div class="p-3 sm:p-4">
+            <div class="space-y-3">
+              {situations.map((situation, index) => (
+                <article
+                  data-content={index}
+                  class={index === 0 ? "category-content" : "category-content hidden"}
+                >
+                  <div class="space-y-4">
 
-                  <div class="grid grid-cols-2 gap-1.5">
-  {situation.phrases.map(([english, polish]) => (
-    <div class="rounded-lg border border-slate-100 bg-slate-50/70 px-2.5 py-2 transition hover:border-blue-200 hover:bg-blue-50/40">
-      <p class="text-[11px] leading-snug text-slate-500">
-        {english}
-      </p>
-      <p class="mt-0.5 text-xs font-medium leading-snug text-slate-900 sm:text-sm">
-        {polish}
-      </p>
-    </div>
-  ))}
-</div>
-                </section>
-
-                <!-- Vocabulary -->
-                <section>
-                  <div class="mb-2 flex items-center justify-between">
-                    <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                      Słownictwo
-                    </h2>
-                    <span class="text-[10px] text-slate-400">Vocabulary</span>
-                  </div>
-
-                  <div class="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-4">
-                    {situation.vocabulary.map(([english, polish]) => (
-                      <div class="rounded-md border border-slate-100 bg-slate-50 px-2.5 py-2 transition hover:border-blue-200 hover:bg-blue-50/40">
-                        <p class="text-[10px] leading-snug text-slate-500">
-                          {english}
-                        </p>
-                        <p class="mt-0.5 text-xs font-semibold leading-snug text-slate-800">
-                          {polish}
-                        </p>
+                    <section>
+                      <div class="mb-2 flex items-center justify-between">
+                        <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                          Zwroty
+                        </h2>
+                        <span class="text-[10px] text-slate-400">
+                          {situation.phrases.length} phrases
+                        </span>
                       </div>
-                    ))}
+
+                      <div class="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                        {situation.phrases.map(([english, polish]) => (
+                          <div class="rounded-lg border border-slate-100 bg-slate-50/70 px-2.5 py-2 transition hover:border-blue-200 hover:bg-blue-50/40">
+                            <p class="text-[11px] leading-snug text-slate-500">
+                              {english}
+                            </p>
+                            <p class="mt-0.5 text-xs font-medium leading-snug text-slate-900 sm:text-sm">
+                              {polish}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </section>
+
+                    <section>
+                      <div class="mb-2 flex items-center justify-between">
+                        <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                          Słownictwo
+                        </h2>
+                        <span class="text-[10px] text-slate-400">
+                          {situation.vocabulary.length} words
+                        </span>
+                      </div>
+
+                      <div class="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-4">
+                        {situation.vocabulary.map(([english, polish]) => (
+                          <div class="rounded-md border border-slate-100 bg-slate-50 px-2.5 py-2 transition hover:border-blue-200 hover:bg-blue-50/40">
+                            <p class="text-[10px] leading-snug text-slate-500">
+                              {english}
+                            </p>
+                            <p class="mt-0.5 text-xs font-semibold leading-snug text-slate-800">
+                              {polish}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </section>
+
                   </div>
-                </section>
-              </div>
-            </article>
-          ))}
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <!-- Footer -->
         <footer class="mt-6 border-t border-slate-200 py-4 text-center">
           <p class="text-sm font-semibold text-slate-800">
             Ucz się polskiego w praktyce!
@@ -250,7 +312,6 @@ const situations = [
       </section>
     </main>
 
-    <!-- Category switching -->
     <script>
       const buttons = document.querySelectorAll<HTMLButtonElement>(".category-btn");
       const contents = document.querySelectorAll<HTMLElement>(".category-content");
@@ -262,9 +323,10 @@ const situations = [
           buttons.forEach((btn) => {
             const isActive = btn.dataset.category === selectedCategory;
 
-            btn.classList.toggle("bg-blue-50", isActive);
+            btn.classList.toggle("bg-blue-100", isActive);
             btn.classList.toggle("text-blue-700", isActive);
             btn.classList.toggle("font-semibold", isActive);
+
             btn.classList.toggle("text-slate-500", !isActive);
 
             btn.setAttribute("aria-pressed", String(isActive));
@@ -275,12 +337,6 @@ const situations = [
               "hidden",
               content.dataset.content !== selectedCategory
             );
-          });
-
-          button.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest",
-            inline: "center",
           });
         });
       });

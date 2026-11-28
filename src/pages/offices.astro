@@ -1,0 +1,364 @@
+
+---
+import "../styles/global.css";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+const situations = [
+  {
+    title: "At the Office",
+    titleEn: "Visiting a government office",
+    icon: "🏛️",
+    phrases: [
+      ["Good morning, I would like to take care of something.", "Dzień dobry, chciałbym/chciałabym załatwić pewną sprawę."],
+      ["Where should I go?", "Gdzie powinienem/powinnam się udać?"],
+      ["Which room should I go to?", "Do którego pokoju mam iść?"],
+      ["Do I need to take a queue number?", "Czy muszę pobrać numerek?"],
+      ["Who can help me with this matter?", "Kto może mi pomóc w tej sprawie?"],
+      ["Do I need to book an appointment in advance?", "Czy muszę wcześniej umówić wizytę?"],
+    ],
+    vocabulary: [
+      ["office", "urząd"],
+      ["official / clerk", "urzędnik"],
+      ["matter / case", "sprawa"],
+      ["room", "pokój"],
+      ["number", "numer"],
+      ["queue", "kolejka"],
+      ["ID card", "dowód osobisty"],
+      ["passport", "paszport"],
+    ],
+  },
+  {
+    title: "Documents",
+    titleEn: "Submitting documents",
+    icon: "📄",
+    phrases: [
+      ["I would like to submit an application.", "Chciałbym/chciałabym złożyć wniosek."],
+      ["What documents are required?", "Jakie dokumenty są potrzebne?"],
+      ["Is the original or a copy required?", "Czy potrzebny jest oryginał czy kopia?"],
+      ["Where can I download the form?", "Gdzie mogę pobrać formularz?"],
+      ["Do I need to sign every page?", "Czy muszę podpisać każdą stronę?"],
+      ["Is anything else missing?", "Czy czegoś jeszcze brakuje?"],
+    ],
+    vocabulary: [
+      ["document", "dokument"],
+      ["application", "wniosek"],
+      ["form", "formularz"],
+      ["certificate", "zaświadczenie"],
+      ["original", "oryginał"],
+      ["copy", "kopia"],
+      ["signature", "podpis"],
+      ["attachment", "załącznik"],
+    ],
+  },
+  {
+    title: "Appointments",
+    titleEn: "Making an appointment",
+    icon: "📅",
+    phrases: [
+      ["I would like to make an appointment.", "Chciałbym/chciałabym umówić wizytę."],
+      ["Are there any available appointments?", "Czy są dostępne wolne terminy?"],
+      ["When can I schedule an appointment?", "Na kiedy mogę umówić spotkanie?"],
+      ["Can I choose a specific time?", "Czy mogę wybrać konkretną godzinę?"],
+      ["Will I receive an appointment confirmation?", "Czy otrzymam potwierdzenie wizyty?"],
+      ["I would like to change my appointment.", "Chciałbym/chciałabym zmienić termin wizyty."],
+    ],
+    vocabulary: [
+      ["appointment date", "termin wizyty"],
+      ["appointment / visit", "wizyta"],
+      ["reservation / booking", "rezerwacja"],
+      ["time / hour", "godzina"],
+      ["available appointment", "wolny termin"],
+      ["confirmation", "potwierdzenie"],
+      ["cancellation", "odwołanie"],
+    ],
+  },
+  {
+    title: "Document Pickup",
+    titleEn: "Collecting documents",
+    icon: "📬",
+    phrases: [
+      ["I have come to collect my document.", "Przyszedłem/przyszłam odebrać dokument."],
+      ["Is my document ready?", "Czy mój dokument jest już gotowy?"],
+      ["When can I collect the decision?", "Kiedy mogę odebrać decyzję?"],
+      ["Do I need my ID card?", "Czy potrzebuję dowodu osobistego?"],
+      ["Can someone else collect the document for me?", "Czy ktoś inny może odebrać dokument za mnie?"],
+      ["Do I need to sign anything when collecting it?", "Czy muszę coś podpisać przy odbiorze?"],
+    ],
+    vocabulary: [
+      ["collection / pickup", "odbiór"],
+      ["document ready for collection", "dokument gotowy do odbioru"],
+      ["decision", "decyzja"],
+      ["confirmation", "potwierdzenie"],
+      ["collection date", "termin odbioru"],
+      ["identity", "tożsamość"],
+      ["authorization", "upoważnienie"],
+    ],
+  },
+  {
+    title: "Case Status",
+    titleEn: "Asking about the status of a case",
+    icon: "🔎",
+    phrases: [
+      ["I would like to ask about the status of my case.", "Chciałbym/chciałabym zapytać o status mojej sprawy."],
+      ["What stage is my application at?", "Na jakim etapie jest mój wniosek?"],
+      ["Has a decision been made yet?", "Czy została już podjęta decyzja?"],
+      ["How long will I have to wait?", "Jak długo będę musiał/musiała czekać?"],
+      ["Are any additional documents required?", "Czy potrzebne są dodatkowe dokumenty?"],
+      ["Where can I check the status of my case?", "Gdzie mogę sprawdzić status sprawy?"],
+    ],
+    vocabulary: [
+      ["case status", "status sprawy"],
+      ["decision", "decyzja"],
+      ["processing / consideration", "rozpatrzenie"],
+      ["waiting", "oczekiwanie"],
+      ["case number", "numer sprawy"],
+      ["deadline", "termin"],
+      ["missing documents", "brak dokumentów"],
+    ],
+  },
+  {
+    title: "Problems",
+    titleEn: "Solving problems",
+    icon: "⚠️",
+    phrases: [
+      ["I have a problem with my application.", "Mam problem z moim wnioskiem."],
+      ["I received incorrect information.", "Otrzymałem/otrzymałam błędną informację."],
+      ["I am missing one document.", "Brakuje mi jednego dokumentu."],
+      ["Can I correct this form?", "Czy mogę poprawić ten formularz?"],
+      ["Could you explain this situation to me?", "Czy może mi Pan/Pani wyjaśnić tę sytuację?"],
+      ["How can I appeal this decision?", "Jak mogę odwołać się od tej decyzji?"],
+    ],
+    vocabulary: [
+      ["problem", "problem"],
+      ["error / mistake", "błąd"],
+      ["missing item", "brak"],
+      ["correction", "poprawka"],
+      ["explanation", "wyjaśnienie"],
+      ["complaint", "skarga"],
+      ["appeal", "odwołanie"],
+    ],
+  },
+];
+---
+
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Polskie słownictwo i praktyczne zwroty z tłumaczeniem na angielski w sytuacjach związanych z urzędami i dokumentami."
+    />
+    <title>Urzędy i dokumenty – Nauka polskiego</title>
+  </head>
+
+  <body class="m-0 bg-slate-50 text-slate-800">
+    <main class="min-h-screen px-4 py-8 sm:px-6 sm:py-12">
+      <section class="mx-auto max-w-5xl">
+
+        <!-- Header -->
+        <header class="mb-8 text-center">
+          <a
+            href={`${base}/`}
+            class="mb-6 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-600"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.8"
+              class="size-4"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M19 12H5m7 7-7-7 7-7"
+              />
+            </svg>
+            Strona główna
+          </a>
+
+          <p class="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-blue-600">
+            Polski w praktyce
+          </p>
+
+          <h1 class="flex items-center justify-center gap-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+            <span class="shrink-0 text-3xl sm:text-4xl">🏛️</span>
+            <span>
+              Urzędy i <span class="text-red-500">dokumenty.</span>
+            </span>
+          </h1>
+
+          <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-500 sm:text-base">
+            Poznaj słownictwo i zwroty przydatne w codziennych sytuacjach związanych z polskimi urzędami.
+          </p>
+        </header>
+
+        <!-- Category navigation -->
+        <nav
+          class="sticky top-0 z-20 mb-5 -mx-4 border-y border-slate-200 bg-slate-50/95 px-4 py-2.5 backdrop-blur sm:mx-0 sm:rounded-xl sm:border sm:px-3"
+          aria-label="Kategorie tematyczne"
+        >
+          <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
+            {situations.map((situation, index) => (
+              <button
+                type="button"
+                data-category={index}
+                aria-pressed={index === 0 ? "true" : "false"}
+                class={`category-btn flex min-w-0 items-center justify-center gap-1.5 rounded-lg border px-1.5 py-2 text-[10px] font-medium leading-tight transition sm:gap-2 sm:px-2.5 sm:py-2.5 sm:text-xs ${
+                  index === 0
+                    ? "border-blue-600 bg-blue-600 text-white shadow-sm"
+                    : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-600"
+                }`}
+              >
+                <span class="shrink-0 text-sm">{situation.icon}</span>
+                <span class="truncate">{situation.title}</span>
+              </button>
+            ))}
+          </div>
+        </nav>
+
+        <!-- Dynamic category content -->
+        <div class="space-y-4">
+          {situations.map((situation, index) => (
+            <article
+              data-content={index}
+              class={index === 0 ? "category-content" : "category-content hidden"}
+            >
+
+              <!-- Situation heading -->
+              <div class="mb-4 flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm sm:px-5">
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-xl">
+                  {situation.icon}
+                </span>
+
+                <div class="min-w-0">
+                  <h2 class="text-base font-semibold tracking-tight text-slate-900">
+                    {situation.title}
+                  </h2>
+                  <p class="mt-0.5 text-xs text-slate-400">
+                    {situation.titleEn}
+                  </p>
+                </div>
+              </div>
+
+              <div class="space-y-5 rounded-xl border border-slate-200 bg-white px-4 py-4 shadow-sm sm:px-5">
+
+                <!-- Phrases -->
+                <section>
+                  <div class="mb-2.5 flex items-center justify-between">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">
+                      Zwroty
+                    </h3>
+                    <span class="text-[11px] text-slate-400">
+                      Phrases
+                    </span>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    {situation.phrases.map(([english, polish]) => (
+                      <div class="rounded-lg border border-slate-100 px-3 py-2 transition hover:bg-slate-50">
+                        <p class="text-xs leading-relaxed text-slate-500 sm:text-sm">
+                          {english}
+                        </p>
+                        <p class="mt-0.5 text-sm font-medium leading-relaxed text-slate-900">
+                          {polish}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                <!-- Vocabulary -->
+                <section>
+                  <div class="mb-2.5 flex items-center justify-between">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">
+                      Słownictwo
+                    </h3>
+                    <span class="text-[11px] text-slate-400">
+                      Vocabulary
+                    </span>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-4">
+                    {situation.vocabulary.map(([english, polish]) => (
+                      <div class="rounded-md bg-slate-50 px-3 py-2">
+                        <p class="text-xs leading-relaxed text-slate-500">
+                          {english}
+                        </p>
+                        <p class="mt-0.5 text-sm font-semibold text-slate-800">
+                          {polish}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-8 border-t border-slate-200 py-6 text-center">
+          <p class="text-base font-semibold text-slate-800">
+            Ucz się polskiego w praktyce!
+          </p>
+          <p class="mt-1 text-xs text-slate-500">
+            Poznaj słowa i zwroty, które naprawdę przydadzą Ci się na co dzień.
+          </p>
+        </footer>
+
+      </section>
+    </main>
+
+    <!-- Category switching -->
+    <script>
+      const buttons = document.querySelectorAll<HTMLButtonElement>(
+        ".category-btn"
+      );
+
+      const contents = document.querySelectorAll<HTMLElement>(
+        ".category-content"
+      );
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const selectedCategory = button.dataset.category;
+
+          // Update navigation
+          buttons.forEach((btn) => {
+            const isActive = btn.dataset.category === selectedCategory;
+
+            btn.classList.toggle("border-blue-600", isActive);
+            btn.classList.toggle("bg-blue-600", isActive);
+            btn.classList.toggle("text-white", isActive);
+            btn.classList.toggle("shadow-sm", isActive);
+
+            btn.classList.toggle("border-slate-200", !isActive);
+            btn.classList.toggle("bg-white", !isActive);
+            btn.classList.toggle("text-slate-600", !isActive);
+
+            btn.setAttribute("aria-pressed", String(isActive));
+          });
+
+          // Show selected category
+          contents.forEach((content) => {
+            content.classList.toggle(
+              "hidden",
+              content.dataset.content !== selectedCategory
+            );
+          });
+
+          // Keep selected navigation item visible
+          button.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+            inline: "center",
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
